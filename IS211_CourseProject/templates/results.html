@@ -1,0 +1,48 @@
+{% extends 'layout.html' %}
+{% from 'macros.html' import cover, rating %}
+{% block title %}Search Results{% endblock %}
+{% block content %}
+  <h2>Search Results</h2>
+  <p>
+    Google Books returned {{ results|length }} result{{ '' if results|length == 1 else 's' }} for
+    {% if search_by == 'isbn' %}ISBN {{ query }}{% else %}the title "{{ query }}"{% endif %}.
+    Choose the book you want to add to your catalogue.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Cover</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Published</th>
+        <th>Pages</th>
+        <th>Average Rating</th>
+        <th></th>
+      </tr>
+      {% for book in results %}
+        <tr>
+          <td class="cover">{{ cover(book) }}</td>
+          <td>
+            {{ book.title }}
+            {% if book.isbn %}<div class="isbn">ISBN {{ book.isbn }}</div>{% endif %}
+          </td>
+          <td>{{ book.authors or 'Unknown author' }}</td>
+          <td>{{ book.published or 'Not listed' }}</td>
+          <td>{{ book.page_count or 'Not listed' }}</td>
+          <td>{{ rating(book.average_rating) }}</td>
+          <td>
+            {% if book.google_id in saved_ids %}
+              <span class="empty">Already saved</span>
+            {% else %}
+              <form action="{{ url_for('add_book') }}" method="post">
+                <input type="hidden" name="volume_id" value="{{ book.google_id }}">
+                <input type="submit" value="Add">
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+  </div>
+  <p><a href="{{ url_for('dashboard') }}">Back to My Books</a></p>
+{% endblock %}
