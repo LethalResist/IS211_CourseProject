@@ -1,0 +1,11 @@
+{% macro cover(book) -%}
+  {% if book.thumbnail_url %}
+    <img src="{{ book.thumbnail_url }}" alt="Cover of {{ book.title }}" loading="lazy">
+  {% else %}
+    <div class="no-cover">No cover</div>
+  {% endif %}
+{%- endmacro %}
+
+{% macro rating(value) -%}
+  {% if value is not none %}{{ '%.1f'|format(value) }} / 5{% else %}No rating{% endif %}
+{%- endmacro %}

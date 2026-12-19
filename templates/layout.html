@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} | Book Catalogue</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 920px; margin: 32px auto; padding: 0 16px; color: #222; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #ddd; margin-bottom: 20px; }
+    nav a, nav span { margin-left: 16px; }
+    nav span { color: #555; }
+    .table-wrap { overflow-x: auto; margin-bottom: 24px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px 10px; text-align: left; vertical-align: middle; }
+    th { background: #f2f2f2; }
+    td form { margin: 0; }
+    .cover { width: 60px; }
+    .cover img { width: 56px; display: block; }
+    .no-cover { width: 56px; height: 80px; background: #eee; color: #777; font-size: 11px; display: flex; align-items: center; justify-content: center; text-align: center; }
+    .isbn { color: #666; font-size: 13px; margin-top: 4px; }
+    .message { padding: 8px 12px; border-radius: 4px; }
+    .error { background: #fde8e8; color: #9b1c1c; }
+    .success { background: #e6f4ea; color: #1e6b34; }
+    .info { background: #e8f0fe; color: #1a4a8a; }
+    .empty { color: #666; font-style: italic; }
+    .search { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 20px; padding: 12px; background: #f7f7f7; border: 1px solid #ddd; border-radius: 4px; }
+    .search label { margin: 0; }
+    .search input[type=text] { flex: 1; min-width: 220px; padding: 6px; }
+    label { display: block; margin-bottom: 12px; }
+    label input { display: block; margin-top: 4px; min-width: 260px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Book Catalogue</h1>
+    <nav>
+      {% if g.user %}
+        <span>Signed in as {{ g.user.username }}</span>
+        <a href="{{ url_for('dashboard') }}">My Books</a>
+        <a href="{{ url_for('logout') }}">Log Out</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Log In</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <p class="message {{ category }}">{{ message }}</p>
+    {% endfor %}
+  {% endwith %}
+  {% if error %}
+    <p class="message error">{{ error }}</p>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</body>
+</html>
